@@ -64,7 +64,7 @@ public class GeneratorBindComponentTool : Editor
                 string fieldName = name.Substring(index, name.Length - index);//获取字段昵称
                 string fieldType = name.Substring(1, index - 2);//获取字段类型
 
-                objDataList.Add(new EditorObjectData { fieldName = fieldName, fieldType = fieldType, insID = obj.GetInstanceID() });
+                objDataList.Add(new EditorObjectData { fieldName = fieldName, fieldType = fieldType, insID = obj.GetEntityId() });
             }
             PresWindowNodeData(trans.GetChild(i), WinName);
         }
@@ -79,7 +79,7 @@ public class GeneratorBindComponentTool : Editor
             {
                 string fieldName = obj.name;//获取字段昵称
                 string fieldType = tagName;//获取字段类型
-                objDataList.Add(new EditorObjectData { fieldName = fieldName, fieldType = fieldType, insID = obj.GetInstanceID() });
+                objDataList.Add(new EditorObjectData { fieldName = fieldName, fieldType = fieldType, insID = obj.GetEntityId() });
             }
             ParseWindowDataByTag(trans.GetChild(i), WinName);
         }
@@ -153,7 +153,7 @@ public class GeneratorBindComponentTool : Editor
         return sb.ToString();
     }
 
-    public static EditorObjectData GetEditorObjectData(int insid)
+    public static EditorObjectData GetEditorObjectData(EntityId insid)
     {
         foreach (var item in objDataList)
         {
@@ -220,7 +220,7 @@ public class GeneratorBindComponentTool : Editor
                 if (item.Name == objData.fieldName + objData.fieldType)
                 {
                     //根据Insid找到对应的对象
-                    GameObject uiObject = EditorUtility.InstanceIDToObject(objData.insID) as GameObject;
+                    GameObject uiObject = EditorUtility.EntityIdToObject(objData.insID) as GameObject;
                     //设置该字段所对应的对象
                     if (string.Equals(objData.fieldType, "GameObject"))
                     {

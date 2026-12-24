@@ -10,7 +10,7 @@ using Newtonsoft.Json;
 public class GeneratorFindComponentTool : Editor
 {
 
-    public static Dictionary<int, string> objFindPathDic; //key 物体的insid，value 代表物体的查找路径
+    public static Dictionary<EntityId, string> objFindPathDic; //key 物体的insid，value 代表物体的查找路径
     public static List<EditorObjectData> objDataList;//查找对象的数据
 
     [MenuItem("GameObject/生成组件查找脚本(Shift+U) #U",false,0)]
@@ -23,7 +23,7 @@ public class GeneratorFindComponentTool : Editor
             return;
         }
         objDataList = new List<EditorObjectData>();
-        objFindPathDic = new Dictionary<int, string>();
+        objFindPathDic = new Dictionary<EntityId, string>();
 
         //设置脚本生成路径
         if (!Directory.Exists(GeneratorConfig.FindComponentGeneratorPath))
@@ -77,7 +77,7 @@ public class GeneratorFindComponentTool : Editor
                 string fieldName = name.Substring(index,name.Length-index);//获取字段昵称
                 string fieldType = name.Substring(1,index-2);//获取字段类型
 
-                objDataList.Add(new EditorObjectData { fieldName=fieldName,fieldType= fieldType,insID=obj.GetInstanceID() });
+                objDataList.Add(new EditorObjectData { fieldName=fieldName,fieldType= fieldType,insID=obj.GetEntityId() });
 
                 //计算该节点的查找路径
                 string objPath = name;//UIContent/[Button]Close
@@ -107,7 +107,7 @@ public class GeneratorFindComponentTool : Editor
                         break;
                     }
                 }
-                objFindPathDic.Add(obj.GetInstanceID(),objPath);
+                objFindPathDic.Add(obj.GetEntityId(),objPath);
             }
             PresWindowNodeData(trans.GetChild(i),WinName);
         }
@@ -203,7 +203,7 @@ public class GeneratorFindComponentTool : Editor
         return sb.ToString();
     }
 
-    public static EditorObjectData GetEditorObjectData(int insid)
+    public static EditorObjectData GetEditorObjectData(EntityId insid)
     {
         foreach (var item in objDataList)
         {
@@ -217,7 +217,7 @@ public class GeneratorFindComponentTool : Editor
 }
 public class EditorObjectData
 {
-    public int insID;
+    public EntityId insID;
     public string fieldName;
     public string fieldType;
    

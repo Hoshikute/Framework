@@ -28,13 +28,13 @@ namespace ZM.AssetFrameWork
     {
         public uint crc;
         public string path;
-        public int insid;
+        public EntityId insid;
         public GameObject obj;
 
         public void Release()
         {
             crc = 0;
-            insid = 0;
+            insid = default(EntityId);
             path = "";
             if (obj != null)
             {
@@ -87,7 +87,7 @@ namespace ZM.AssetFrameWork
         /// <summary>
         /// 所有对象字典
         /// </summary>
-        private Dictionary<int, CacheObejct> mAllObjectDic = new Dictionary<int, CacheObejct>();
+        private Dictionary<EntityId, CacheObejct> mAllObjectDic = new Dictionary<EntityId, CacheObejct>();
         /// <summary>
         /// 缓存对象类对象池
         /// </summary>
@@ -252,7 +252,7 @@ namespace ZM.AssetFrameWork
             cacheObejct.obj = obj;
             cacheObejct.path = path;
             cacheObejct.crc = Crc32.GetCrc32(path);
-            cacheObejct.insid = obj.GetInstanceID();
+            cacheObejct.insid = obj.GetEntityId();
 
             mAllObjectDic.Add(cacheObejct.insid, cacheObejct);
             return obj;
@@ -783,7 +783,7 @@ namespace ZM.AssetFrameWork
         {
 
             CacheObejct cacheObejct = null;
-            int insid = obj.GetInstanceID();
+            var insid = obj.GetEntityId();
             mAllObjectDic.TryGetValue(insid, out cacheObejct);
             //通过Gameobject.Instantiate 不支持回收，因为对象池中没有记录
             if (cacheObejct == null)
