@@ -1,0 +1,7 @@
+/Library/
+/Temp/
+/Logs/
+/UserSettings/
+
+# Unity Pipeline 鉴权描述文件（含 evalToken），任何位置都禁止提交
+.unity-pipeline-*
